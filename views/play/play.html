@@ -4,9 +4,22 @@
     <meta charset="UTF-8" />
     <title>Quiz</title>
     <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/nav.css">
     <script defer src="play.js"></script>
   </head>
   <body>
+    <nav>
+      <div class="left">
+        <a href="../index.html"><img src="../../img/Logo.png" alt="Logo"></a>
+        Quiz App
+      </div>
+      <div class="right">
+        
+        <a href="../edit/edit.html">Edit Quiz</a>
+        <a href="" style="background-color: rgba(16, 59, 232, 0.403);">Try Quiz</a>
+      </div>
+    </nav>
+
     <div id="start" style="display: none">Start Quiz!</div>
 
     <div id="quiz">
@@ -17,15 +30,8 @@
         <div class="choice" id="C" onclick="onPlayerSubmit('C')">CCCC</div>
         <div class="choice" id="D" onclick="onPlayerSubmit('D')">DDDD</div>
       </div>
-      <div id="prog">
-        <div id="b1"></div>
-        <div id="b2"></div>
-        <div id="b3"></div>
-        <div id="b4"></div>
-        <div id="b5"></div>
-      </div>
+    <div id="prog"></div>
     </div>
-
     <div id="score" style="display: none"></div>
   </body>
 </html>

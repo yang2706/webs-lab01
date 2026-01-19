@@ -8,16 +8,12 @@ const dom_choiceD = document.querySelector("#D");
 const dom_score = document.querySelector("#score");
 const dom_start = document.querySelector("#start");
 
-const progress1 = document.getElementById("b1");
-const progress2 = document.getElementById("b2");
-const progress3 = document.getElementById("b3");
-const progress4 = document.getElementById("b4");
-const progress5 = document.getElementById("b5");
+const dom_prog = document.querySelector("#prog");
 
 dom_start.addEventListener("click", onStart);
 
 // DATA  ---------------------------------------------------------
-let questions = [
+const defaultQuestions = [
   {
     title: "What does HTML stand for?",
     choiceA: "Hi Thierry More Laught",
@@ -30,7 +26,7 @@ let questions = [
     title: "What does CSS stand for?",
     choiceA: "Cisco and Super Start",
     choiceB: "Ci So Sa",
-    choiceC: "Cascading Style Sheets ",
+    choiceC: "Cascading Style Sheets",
     choiceD: "I don't know !",
     correct: "C",
   },
@@ -59,6 +55,14 @@ let questions = [
     correct: "C",
   }
 ];
+
+let questions = JSON.parse(localStorage.getItem("questions"));
+
+if (!Array.isArray(questions) || questions.length === 0) {
+  questions = defaultQuestions;
+  localStorage.setItem("questions", JSON.stringify(questions));
+}
+
 let runningQuestionIndex = 0;
 let score = 0;
 
@@ -79,6 +83,7 @@ function onStart() {
   // Render the current question
   // Display the quiz view
   show(dom_quiz);
+  setupProgressBar();
   renderQuestion(runningQuestionIndex);
   hide(dom_start);
   hide(dom_score);
@@ -131,21 +136,27 @@ function renderScore() {
   }
 }
 
-function progressbar () {
-  if (runningQuestionIndex == 1) {
-    progress1.style.backgroundColor = "green";
-  } else if (runningQuestionIndex == 2) {
-    progress1.style.backgroundColor = "green";
-    progress2.style.backgroundColor = "green";
-  } else if (runningQuestionIndex == 3) {
-    progress1.style.backgroundColor = "green";
-    progress2.style.backgroundColor = "green";
-    progress3.style.backgroundColor = "green";
-  } else if (runningQuestionIndex == 4) {
-    progress1.style.backgroundColor = "green";
-    progress2.style.backgroundColor = "green";
-    progress3.style.backgroundColor = "green";
-    progress4.style.backgroundColor = "green";
+function setupProgressBar() {
+  dom_prog.style.gridTemplateColumns = `repeat(${questions.length}, 1fr)`;
+  
+  dom_prog.innerHTML = "";
+  for (let i = 0; i < questions.length; i++) {
+    const step = document.createElement("div");
+    step.classList.add("prog-step");
+    step.id = "step" + i;
+    dom_prog.appendChild(step);
+  }
+}
+
+function progressbar() {
+
+  for (let i = 0; i < questions.length; i++) {
+    const step = document.getElementById("step" + i);
+    if (i <= runningQuestionIndex) {
+      step.classList.add("active");
+    } else {
+      step.classList.remove("active");
+    }
   }
 }
 
